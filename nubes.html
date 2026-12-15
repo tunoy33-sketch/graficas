@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nubes que se separan | Canvas y p5.js</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sitio">
+    <h1>Canvas y p5.js: dibujos animados</h1>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sol.html">El sol que explota</a></li>
+        <li><a href="nubes.html" aria-current="page">Nubes que se separan</a></li>
+        <li><a href="estrella.html">Estrella fugaz</a></li>
+        <li><a href="teoria.html">Teoría</a></li>
+        <li><a href="dom-inspector.html">Inspector DOM</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h2>Nubes que se separan</h2>
+    <p>Dos nubes, formadas cada una por tres elipses blancas, parten del centro frente a un sol naranja. En cada cuadro una se desplaza hacia la izquierda y la otra hacia la derecha, de modo que se separan hasta salir del lienzo y luego vuelven a empezar.</p>
+
+    <div id="lienzo"></div>
+    <p class="pie-lienzo">Lienzo de 400 × 400 píxeles dibujado con p5.js sobre un elemento &lt;canvas&gt;.</p>
+
+    <section>
+      <h3>Código fuente (nubes.js)</h3>
+      <pre><code>// Nubes que se separan — adaptado de Khan Academy a p5.js
+
+let leftX = 150;
+let rightX = 250;
+let sunRadius = 100;
+
+function setup() {
+  createCanvas(400, 400).parent(&#x27;lienzo&#x27;);
+  noStroke();
+}
+
+function draw() {
+  background(184, 236, 255);
+
+  // Sol
+  fill(255, 170, 0);
+  ellipse(200, 100, sunRadius, sunRadius);
+
+  // Nubes
+  fill(255, 255, 255);
+
+  // Nube izquierda
+  ellipse(leftX, 150, 126, 97);
+  ellipse(leftX + 62, 150, 70, 60);
+  ellipse(leftX - 62, 150, 70, 60);
+
+  // Nube derecha
+  ellipse(rightX, 100, 126, 97);
+  ellipse(rightX + 62, 100, 70, 60);
+  ellipse(rightX - 62, 100, 70, 60);
+
+  // Las nubes se separan: una va hacia la izquierda y la otra hacia la derecha
+  leftX -= 1;
+  rightX += 1;
+
+  // Cuando ambas salen del lienzo, se reinicia la animación
+  if (leftX &lt; -100) {
+    leftX = 150;
+    rightX = 250;
+  }
+}
+</code></pre>
+    </section>
+  </main>
+
+  <footer class="sitio">
+    <p>Brian Jair Camacho Rodríguez · Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Matehuala</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="js/nubes.js"></script>
+</body>
+</html>

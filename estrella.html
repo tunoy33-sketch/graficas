@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrella fugaz | Canvas y p5.js</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sitio">
+    <h1>Canvas y p5.js: dibujos animados</h1>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sol.html">El sol que explota</a></li>
+        <li><a href="nubes.html">Nubes que se separan</a></li>
+        <li><a href="estrella.html" aria-current="page">Estrella fugaz</a></li>
+        <li><a href="teoria.html">Teoría</a></li>
+        <li><a href="dom-inspector.html">Inspector DOM</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h2>Estrella fugaz</h2>
+    <p>Un punto amarillo con una cola blanca cruza el cielo nocturno en diagonal. Su posición avanza 3 píxeles en horizontal y 2 en vertical por cuadro, y cuando sale de la pantalla vuelve a la esquina superior izquierda para repetir el recorrido.</p>
+
+    <div id="lienzo"></div>
+    <p class="pie-lienzo">Lienzo de 400 × 400 píxeles dibujado con p5.js sobre un elemento &lt;canvas&gt;.</p>
+
+    <section>
+      <h3>Código fuente (estrella.js)</h3>
+      <pre><code>// Estrella fugaz — adaptado de Khan Academy a p5.js
+
+let xPos = 0;
+let yPos = 0;
+
+function setup() {
+  createCanvas(400, 400).parent(&#x27;lienzo&#x27;);
+}
+
+function draw() {
+  background(29, 40, 115);
+
+  // Estrella fugaz
+  noStroke();
+  fill(255, 242, 0);
+  ellipse(xPos, yPos, 10, 10);
+
+  // Cola de la estrella
+  stroke(255, 255, 255);
+  line(xPos - 20, yPos - 20, xPos, yPos);
+  noStroke();
+
+  // Movimiento
+  xPos += 3;
+  yPos += 2;
+
+  // Reiniciar cuando salga de la pantalla
+  if (xPos &gt; 400 || yPos &gt; 400) {
+    xPos = 0;
+    yPos = 0;
+  }
+}
+</code></pre>
+    </section>
+  </main>
+
+  <footer class="sitio">
+    <p>Brian Jair Camacho Rodríguez · Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Matehuala</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="js/estrella.js"></script>
+</body>
+</html>

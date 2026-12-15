@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teoría | Canvas y p5.js</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sitio">
+    <h1>Canvas y p5.js: dibujos animados</h1>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sol.html">El sol que explota</a></li>
+        <li><a href="nubes.html">Nubes que se separan</a></li>
+        <li><a href="estrella.html">Estrella fugaz</a></li>
+        <li><a href="teoria.html" aria-current="page">Teoría</a></li>
+        <li><a href="dom-inspector.html">Inspector DOM</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h2>Fundamentos teóricos</h2>
+    <p>Los dibujos de este sitio se apoyan en dos piezas: el elemento <code>&lt;canvas&gt;</code> de HTML5, que ofrece la superficie sobre la que se pinta, y la biblioteca p5.js, que simplifica enormemente la tarea de dibujar y animar sobre ella. A continuación se explican ambas con detalle.</p>
+
+    <section id="canvas">
+      <h3>1. La etiqueta &lt;canvas&gt;</h3>
+      <p>La etiqueta <code>&lt;canvas&gt;</code> fue incorporada en HTML5 para permitir el dibujo de gráficos mediante JavaScript. Por sí misma no dibuja nada: es únicamente un lienzo rectangular en blanco, transparente, cuyo contenido es un mapa de bits, es decir, una cuadrícula de píxeles. Todo lo que aparece sobre ella debe ser pintado desde código, por lo que el elemento resulta idóneo para juegos, animaciones, visualización de datos y efectos gráficos que no se podrían lograr con las etiquetas de texto y las hojas de estilo.</p>
+      <p>Su tamaño se controla con los atributos <code>width</code> y <code>height</code>, expresados en píxeles; si se omiten, el navegador crea un lienzo de 300 por 150. Conviene distinguir entre este tamaño interno, que define cuántos píxeles tiene realmente el dibujo, y el tamaño que se le dé mediante CSS, que solo estira o encoge la imagen ya dibujada y puede volverla borrosa. El texto que se coloca entre la etiqueta de apertura y la de cierre funciona como contenido alternativo para los navegadores o lectores de pantalla que no pueden mostrar el lienzo.</p>
+      <p>A diferencia de otros elementos del DOM, el canvas trabaja en lo que se conoce como modo inmediato: una vez que una figura se pinta, el navegador solo conserva los píxeles resultantes y no recuerda que allí hubo un círculo o un rectángulo. Por ello, para animar hay que borrar el lienzo y volver a dibujar la escena completa en cada cuadro. Su sistema de coordenadas tiene el origen (0, 0) en la esquina superior izquierda, con el eje x creciendo hacia la derecha y el eje y creciendo hacia abajo, lo cual es una diferencia importante respecto al plano cartesiano de las matemáticas.</p>
+<pre><code>&lt;canvas id="lienzo" width="400" height="400"&gt;
+  Tu navegador no soporta canvas.
+&lt;/canvas&gt;</code></pre>
+    </section>
+
+    <section id="contexto-2d">
+      <h3>2. Contextos de renderizado y el contexto 2D</h3>
+      <p>Para dibujar se necesita primero obtener un contexto de renderizado, que es el objeto que ofrece las funciones de dibujo y que se solicita al lienzo con el método <code>getContext()</code>. El argumento indica qué tipo de contexto se desea. Con <code>"2d"</code> se obtiene un objeto <code>CanvasRenderingContext2D</code>, pensado para gráficos bidimensionales. Con <code>"webgl"</code> o <code>"webgl2"</code> se accede a la aceleración por tarjeta gráfica para escenas en tres dimensiones, y existen además el contexto <code>"bitmaprenderer"</code> y el más reciente <code>"webgpu"</code>. Un mismo lienzo solo puede tener un tipo de contexto a la vez.</p>
+      <p>El contexto 2D funciona con un estilo de pintor: primero se configuran los colores y los grosores de línea, y después se ejecutan las órdenes de dibujo. Los colores se establecen con las propiedades <code>fillStyle</code> para el relleno y <code>strokeStyle</code> para el contorno, y el grosor con <code>lineWidth</code>. Las formas sencillas se obtienen con <code>fillRect()</code>, <code>strokeRect()</code> y <code>clearRect()</code>. Las formas más complejas, como los círculos, se construyen como trayectorias: se inicia una con <code>beginPath()</code>, se describe con instrucciones como <code>moveTo()</code>, <code>lineTo()</code> o <code>arc()</code>, y finalmente se pinta con <code>fill()</code> o <code>stroke()</code>. También es posible escribir texto con <code>fillText()</code>, insertar imágenes con <code>drawImage()</code> y aplicar transformaciones como <code>translate()</code>, <code>rotate()</code> y <code>scale()</code>, que se pueden aislar con <code>save()</code> y <code>restore()</code>.</p>
+      <p>Para animar se emplea <code>requestAnimationFrame()</code>, que pide al navegador ejecutar una función justo antes del siguiente repintado de pantalla, normalmente unas sesenta veces por segundo. Dentro de esa función se limpia el lienzo, se actualizan las posiciones y se vuelve a dibujar. Como ejemplo, así se vería en canvas nativo el sol de la primera animación:</p>
+<pre><code>const lienzo = document.getElementById('lienzo');
+const ctx = lienzo.getContext('2d');
+let tamano = 30;
+
+function cuadro() {
+  ctx.fillStyle = 'rgb(82, 222, 240)';
+  ctx.fillRect(0, 0, 400, 400);              // cielo
+
+  ctx.fillStyle = 'rgb(255, 204, 0)';
+  ctx.beginPath();
+  ctx.arc(200, 298, tamano / 2, 0, Math.PI * 2); // sol (arc usa el radio)
+  ctx.fill();
+
+  ctx.fillStyle = 'rgb(76, 168, 67)';
+  ctx.fillRect(0, 300, 400, 100);            // tierra
+
+  tamano += 1;
+  requestAnimationFrame(cuadro);
+}
+cuadro();</code></pre>
+    </section>
+
+    <section id="p5js">
+      <h3>3. Fundamentos de p5.js</h3>
+      <p>p5.js es una biblioteca de JavaScript de código abierto para la creación de dibujos, animaciones e interacciones, impulsada por la Processing Foundation. Hereda la filosofía del lenguaje Processing, que nació para enseñar programación a artistas y diseñadores, y por eso su meta es que escribir un dibujo sea tan directo como sea posible. Internamente p5.js utiliza precisamente el contexto 2D del canvas descrito arriba, de modo que hace por el programador buena parte del trabajo repetitivo: crea el lienzo, administra el ciclo de animación y ofrece funciones con nombres cortos y descriptivos.</p>
+      <p>La estructura de un programa gira en torno a dos funciones que p5.js busca y ejecuta por sí sola. La función <code>setup()</code> se ejecuta una única vez al comenzar y sirve para preparar el lienzo con <code>createCanvas(ancho, alto)</code> y fijar la configuración inicial. La función <code>draw()</code> se ejecuta continuamente, a sesenta cuadros por segundo por defecto, valor que puede cambiarse con <code>frameRate()</code>, y es donde se escribe todo lo que debe repetirse para producir movimiento. Las variables declaradas fuera de ambas funciones conservan su valor entre cuadros, y eso es lo que permite que el sol crezca, las nubes se desplacen o la estrella avance: en cada vuelta de <code>draw()</code> se modifica la variable y se vuelve a pintar.</p>
+      <p>Las instrucciones de dibujo más usadas en este proyecto son <code>background(r, g, b)</code>, que pinta todo el fondo y por tanto borra el cuadro anterior; <code>fill(r, g, b)</code> y <code>stroke(r, g, b)</code>, que fijan el color de relleno y de contorno con valores de 0 a 255; <code>noStroke()</code>, que quita el contorno; y las figuras <code>ellipse(x, y, ancho, alto)</code>, <code>rect(x, y, ancho, alto)</code> y <code>line(x1, y1, x2, y2)</code>. Un detalle importante es que en <code>ellipse()</code> los dos últimos parámetros son diámetros, no radios, mientras que en el <code>arc()</code> del canvas nativo se indica el radio. p5.js ofrece además variables del sistema como <code>width</code>, <code>height</code>, <code>frameCount</code>, <code>mouseX</code> y <code>mouseY</code>, así como funciones de interacción, de azar como <code>random()</code> y de transformación, equivalentes a las del contexto 2D.</p>
+      <p>Por último, p5.js puede usarse en modo global, en el que las funciones están disponibles directamente y es el que se emplea en este sitio, o en modo instancia, en el que todo se encapsula dentro de un objeto para evitar conflictos de nombres cuando se combina con otras bibliotecas. Para cargarla basta con incluir su archivo en la página mediante una etiqueta <code>&lt;script&gt;</code> antes del script propio.</p>
+<pre><code>function setup() {
+  createCanvas(400, 400).parent('lienzo'); // lo coloca dentro del div#lienzo
+  noStroke();
+}
+
+function draw() {
+  background(29, 40, 115);
+  fill(255, 242, 0);
+  ellipse(frameCount % 400, 100, 10, 10);
+}</code></pre>
+    </section>
+
+    <section id="khan-a-p5">
+      <h3>4. De Khan Academy a p5.js</h3>
+      <p>El simulador de Khan Academy usa una variante de Processing llamada Processing.js, por lo que el código se parece mucho al de p5.js y la migración requiere pocos cambios. La diferencia más visible es la forma de declarar el ciclo de animación: en Khan Academy se asigna una función a la variable con <code>draw = function() {...}</code>, mientras que en p5.js se declara una función con nombre, <code>function draw() {...}</code>. Allí el lienzo de 400 por 400 existe de manera automática, pero en una página web real hay que crearlo explícitamente dentro de <code>setup()</code> con <code>createCanvas(400, 400)</code>. También se sustituye <code>var</code> por <code>let</code>, que es la forma moderna de declarar variables que cambian, y se debe cargar la biblioteca desde un archivo externo. Las funciones de dibujo y los colores, en cambio, se conservan idénticos, lo que permite reutilizar casi literalmente la lógica de los tres dibujos de este proyecto.</p>
+    </section>
+  </main>
+
+  <footer class="sitio">
+    <p>Brian Jair Camacho Rodríguez · Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Matehuala</p>
+  </footer>
+
+</body>
+</html>

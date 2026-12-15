@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspector DOM | Canvas y p5.js</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sitio">
+    <h1>Canvas y p5.js: dibujos animados</h1>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sol.html">El sol que explota</a></li>
+        <li><a href="nubes.html">Nubes que se separan</a></li>
+        <li><a href="estrella.html">Estrella fugaz</a></li>
+        <li><a href="teoria.html">Teoría</a></li>
+        <li><a href="dom-inspector.html" aria-current="page">Inspector DOM</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h2>Inspector del árbol DOM</h2>
+    <p>Cada pestaña muestra la jerarquía de etiquetas de una de las páginas del sitio, desde el nodo raíz <code>&lt;html&gt;</code> pasando por <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code>, hasta los contenedores semánticos como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code> y sus hijos (<code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;canvas&gt;</code>, etc.). Elige una página para ver su árbol.</p>
+
+    <div class="pestanas" id="pestanas" role="tablist"></div>
+    <div id="visor-arbol"></div>
+    <p class="leyenda">Cuando una etiqueta se repite aparece con la marca ×N y sus hijos se dibujan una sola vez. El <code>&lt;canvas&gt;</code> de las páginas de dibujos no está en el HTML escrito a mano: p5.js lo inserta dentro de <code>div#lienzo</code> al ejecutarse <code>setup()</code>.</p>
+  </main>
+
+  <footer class="sitio">
+    <p>Brian Jair Camacho Rodríguez · Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Matehuala</p>
+  </footer>
+  <script src="js/dom-inspector.js"></script>
+</body>
+</html>
